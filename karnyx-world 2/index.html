@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Karnyx World</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-soft: #0b1020;
+      --accent: #27e4ff;
+      --accent-soft: rgba(39, 228, 255, 0.2);
+      --text-main: #f5f5f5;
+      --text-muted: #b3b3c2;
+      --card: #0f172a;
+      --border: #1e293b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Inter", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 40%, #000 100%);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1100px;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 14px var(--accent);
+    }
+
+    .tag-pill {
+      border-radius: 999px;
+      border: 1px solid var(--accent-soft);
+      padding: 0.4rem 0.9rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2.3fr) minmax(0, 1.7fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, #38bdf8, #22c55e, #a855f7);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 30rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-tag {
+      font-size: 0.73rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      font-size: 0.88rem;
+      padding: 0.7rem 1.3rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+        background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at top left, #38bdf8, #6366f1);
+      color: #0b1120;
+      box-shadow: 0 8px 25px rgba(56, 189, 248, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.7);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent-soft);
+      background: rgba(15, 23, 42, 0.95);
+      transform: translateY(-1px);
+    }
+
+    .hero-media {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .orb {
+      position: absolute;
+      inset: 5%;
+      border-radius: 999px;
+      background: radial-gradient(circle at 10% 0, #22d3ee 0, transparent 55%),
+        radial-gradient(circle at 90% 100%, #a855f7 0, transparent 60%),
+        radial-gradient(circle at 0 100%, #22c55e 0, transparent 55%);
+      opacity: 0.7;
+      filter: blur(24px);
+      z-index: 1;
+    }
+
+    .hero-card {
+      position: relative;
+      width: 100%;
+      max-width: 290px;
+      aspect-ratio: 3 / 4;
+      border-radius: 1.7rem;
+      padding: 0.6rem;
+      background: radial-gradient(circle at top, #1e293b, #020617 70%);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: 0 18px 55px rgba(15, 23, 42, 0.9);
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .hero-card-inner {
+      border-radius: 1.25rem;
+      overflow: hidden;
+      height: 100%;
+      position: relative;
+      background: #020617;
+    }
+
+    .hero-card-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.1);
+    }
+
+    .hero-card-label {
+      position: absolute;
+      left: 0.9rem;
+      bottom: 0.9rem;
+      right: 0.9rem;
+      background: linear-gradient(
+        120deg,
+        rgba(15, 23, 42, 0.96),
+        rgba(15, 23, 42, 0.85)
+      );
+      border-radius: 1rem;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.7rem;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-card-label-main {
+      font-size: 0.76rem;
+    }
+
+    .hero-card-label-main span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      margin-top: 0.08rem;
+    }
+
+    .hero-card-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+    }
+
+    .section {
+      margin-top: 3.5rem;
+    }
+
+    .section-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 1.1rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -60%;
+      background:
+        radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.09) 0, transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(167, 139, 250, 0.09) 0, transparent 60%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-text {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 0.9rem;
+      font-size: 0.86rem;
+    }
+
+    .contact-pill {
+      padding: 0.4rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text-muted);
+    }
+
+    .contact-pill a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer {
+      margin-top: 3rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-media {
+        order: -1;
+      }
+
+      .page {
+        padding-top: 1.8rem;
+      }
+
+      header {
+        margin-bottom: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo">
+        <span class="logo-dot"></span>
+        KARNYX WORLD
+      </div>
+      <div class="tag-pill">
+        AI &amp; Tech Reviews · Smart Homes · Future Cars
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1 class="hero-title">
+            Welcome to <span>Karnyx World</span>
+          </h1>
+          <p class="hero-sub">
+            I’m Shrihitha, your tech-obsessed friend who explores AI tools, futuristic
+            homes, and everyday gadgets — and explains them in a simple, fun way.
+            This is the official hub for my videos, projects, and collabs.
+          </p>
+
+          <div class="hero-tags">
+            <div class="hero-tag">AI &amp; Automation</div>
+            <div class="hero-tag">UGC &amp; Brand Deals</div>
+            <div class="hero-tag">Smart Homes &amp; Cars</div>
+            <div class="hero-tag">Tech in Telugu + English</div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn-primary">
+              Work with Karnyx →
+            </a>
+            <a href="#about" class="btn-ghost">
+              View creator profile
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="orb"></div>
+          <div class="hero-card">
+            <div class="hero-card-inner">
+              <!-- Make sure hero.jpg is in the same folder as this HTML file -->
+              <img src="hero.jpg" alt="Shrihitha - Karnyx World" />
+              <div class="hero-card-label">
+                <div class="hero-card-label-main">
+                  Karnyx .official
+                  <span>AI &amp; Tech Creator · UGC</span>
+                </div>
+                <div class="hero-card-dot"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section">
+        <h2 class="section-title">About Karnyx</h2>
+        <div class="section-grid">
+          <article class="card">
+            <div class="card-inner">
+              <div class="card-label">Creator</div>
+              <h3 class="card-title">Tech that feels like magic</h3>
+              <p class="card-text">
+                From AI tools to smart homes and futuristic cars, I break things down
+                so anyone can understand — with real use-cases, honest opinions, and a
+                bit of chaotic fun. Expect cinematic shots, screen demos, and
+                story-style explanations.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-inner">
+              <div class="card-label">Content</div>
+              <h3 class="card-title">What I create</h3>
+              <p class="card-text">
+                Short-form product reviews, UGC for brands, app walkthroughs,
+                “day-in-the-life with tech” vlogs, and deeper explainer videos about
+                AI, automation and smart living — in English and Telugu mix.
+              </p>
+            </div>
+          </article>
+
+          <article class="card" id="contact">
+            <div class="card-inner">
+              <div class="card-label">Collab</div>
+              <h3 class="card-title">Let’s build something viral</h3>
+              <p class="card-text">
+                Looking for UGC, product review videos, or a creative tech
+                spokesperson for your brand? I’d love to hear from you.
+              </p>
+              <div class="contact-box">
+                <div class="contact-pill">
+                  📞 WhatsApp / Call: <strong>+91 94521 08563</strong>
+                </div>
+                <div class="contact-pill">
+                  ✉️ Email:
+                  <a href="mailto:karynx.official4@gmail.com">
+                    karynx.official4@gmail.com
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Karnyx World · Built with love, caffeine &amp; AI.
+    </footer>
+  </div>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
